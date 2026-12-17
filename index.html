@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador-vip👑 - Dashboard System</title>
+<style>
+  :root { --bg: #08090d; --card: #11131a; --sec: #161923; --brd: #1f2433; --blue: #3b82f6; --purp: #8b5cf6; --green: #10b981; --warn: #f59e0b; --red: #ef4444; --txt: #f9fafb; --mut: #9ca3af; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--txt); max-width: 480px; margin: 0 auto; padding: 14px 18px 80px; position: relative; overflow-x: hidden; }
+  .login-box { background: #0d0f14; border: 1px solid var(--brd); border-radius: 22px; padding: 32px 22px; text-align: center; margin-top: 15px; }
+  .logo-login { font-size: 28px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .logo-login span { color: var(--blue); }
+  .login-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .login-sub { font-size: 13px; color: var(--mut); margin-bottom: 18px; }
+  .prof-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .p-card { background: #141720; border: 1px solid #222736; border-radius: 14px; padding: 12px 10px; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .p-card:hover, .p-card.active-prof { border-color: var(--blue); background: rgba(59, 130, 246, 0.12); }
+  .p-card-ico { font-size: 22px; margin-bottom: 4px; }
+  .p-card-name { font-size: 13px; font-weight: 800; color: #fff; }
+  .p-card-role { font-size: 10px; color: var(--mut); text-transform: uppercase; margin-top: 2px; }
+  .inp-login { width: 100%; background: #141720; border: 1px solid #222736; color: #fff; padding: 14px 16px; border-radius: 12px; font-size: 14px; margin-bottom: 14px; outline: none; }
+  .inp-login:focus { border-color: var(--blue); }
+  .btn-login { width: 100%; background: #1d63ed; color: #fff; padding: 14px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 4px; }
+  .btn-login:disabled { opacity: 0.6; cursor: wait; }
+  .link-key { display: block; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration: none; margin: 22px 0 26px; cursor: pointer; }
+  .enc-text { font-size: 10px; color: #525866; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .com-text { font-size: 11px; color: var(--mut); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+  .soc-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  .soc-btn { padding: 9px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; color: #fff; background: #11141c; border: 1px solid #2a3040; }
+  .soc-tg { border-color: #2563eb; }
+  .soc-wa { border-color: #10b981; }
+  .soc-yt { border-color: #ef4444; display: inline-block; margin-bottom: 18px; }
+  .vend-box { display: flex; align-items: center; gap: 14px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 14px; padding: 12px 16px; text-align: left; text-decoration: none; color: #fff; }
+  .vend-icon { width: 42px; height: 42px; background: #10b981; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .vend-lbl { font-size: 12px; font-weight: 700; }
+  .vend-num { font-size: 13px; color: var(--green); font-weight: 700; margin-top: 2px; }
+  .err-msg { color: #ef4444; font-size: 12px; margin-bottom: 12px; display: none; font-weight: 600; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 18px; position: relative; z-index: 40; }
+  .menu-btn { background: none; border: none; color: var(--purp); font-size: 26px; cursor: pointer; width: 36px; text-align: left; }
+  .brand { color: var(--blue); font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 5px; }
+  .prof-btn { background: #1d4ed8; color: #fff; border: none; width: 38px; height: 38px; border-radius: 50%; font-weight: bold; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4); }
+  .side-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 30; }
+  .side-overlay.open { display: block; }
+  .side-menu { position: fixed; top: 0; left: 0; bottom: 0; width: 295px; max-width: 82vw; background: #0a0b10; border-right: 1px solid #1a1e2b; padding: 76px 20px 24px; z-index: 35; transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto; }
+  .side-menu.open { transform: translateX(0); }
+  .sm-cat { font-size: 11px; font-weight: 800; color: #7c3aed; letter-spacing: 1.2px; text-transform: uppercase; margin: 18px 0 12px; }
+  .sm-cat:first-child { margin-top: 4px; }
+  .sm-item { display: flex; align-items: center; gap: 14px; padding: 11px 10px; border-radius: 12px; color: #d1d5db; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+  .sm-item:hover, .sm-item.act { background: rgba(139, 92, 246, 0.12); color: #fff; }
+  .sm-ico { font-size: 19px; width: 24px; text-align: center; color: #9ca3af; }
+  .sm-item.act .sm-ico { color: #a855f7; }
+  .sm-arrow { margin-left: auto; font-size: 12px; color: #6b7280; }
+  .sm-sub { display: none; padding-left: 38px; margin-bottom: 6px; }
+  .sm-sub.open { display: block; }
+  .sm-sub-btn { display: block; width: 100%; text-align: left; background: none; border: none; color: #9ca3af; padding: 8px 0; font-size: 13px; cursor: pointer; }
+  .sm-sub-btn:hover { color: #fff; }
+  .vend-card-sm { margin-top: 24px; background: #12101c; border: 1px solid #352554; border-radius: 16px; padding: 16px; }
+  .vc-top { display: flex; align-items: center; gap: 10px; }
+  .vc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .vc-name { font-size: 15px; font-weight: 700; color: #fff; }
+  .vc-role { font-size: 11px; color: var(--mut); letter-spacing: 0.8px; margin-left: 20px; margin-top: 2px; }
+  .vc-bot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 16px; gap: 8px; }
+  .vc-cred { font-size: 13px; color: #d1d5db; font-weight: 600; line-height: 1.3; }
+  .vc-cred span { display: block; color: #9ca3af; font-size: 12px; }
+  .vc-date { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.45); color: var(--green); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 20px; white-space: nowrap; }
+  .top-drawer { display: none; background: #131620; border: 1px solid #3b2d66; border-radius: 18px; padding: 12px 14px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 12px 28px rgba(139, 92, 246, 0.25); position: relative; z-index: 25; }
+  .top-drawer.open { display: flex; }
+  .search-circle { width: 42px; height: 42px; border-radius: 12px; background: #1c202e; border: 1px solid #2d3448; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  .saldo-pill { flex: 1; background: linear-gradient(135deg, #2b1d3d, #1a1528); border: 1px solid #6d28d9; border-radius: 12px; padding: 8px 14px; text-align: left; }
+  .saldo-lbl { font-size: 10px; color: #c4b5fd; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+  .saldo-val { font-size: 15px; color: var(--green); font-weight: 800; margin-top: 2px; }
+  .avatar-wrap { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .avatar-circle { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #581c87, #1e1b4b); border: 2px solid #a855f7; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+  .devil-emoji { font-size: 18px; line-height: 1; }
+  .monster-txt { font-size: 6px; font-weight: 900; color: #e9d5ff; letter-spacing: 0.3px; margin-top: 2px; text-transform: uppercase; }
+  .arrow-down { color: var(--purp); font-size: 14px; font-weight: bold; }
+  .view { display: none; }
+  .view.active { display: block; }
+  h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
+  h1 span { color: var(--blue); }
+  h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .sub { color: var(--mut); font-size: 14px; margin-bottom: 20px; }
+  .card { background: var(--card); border: 1px solid var(--brd); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+  .click { cursor: pointer; }
+  .click:active { transform: scale(0.98); border-color: var(--blue); }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(59,130,246,0.12); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .title { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .desc { font-size: 13px; color: var(--mut); }
+  .hl-blue { background: linear-gradient(145deg, #101726, #0c1220); border-color: #1e3a8a; }
+  .hl-purp { background: linear-gradient(145deg, #1e1633, #11131a); border-color: #3b2d66; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill { background: var(--sec); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 20px; font-size: 12px; }
+  .badge { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.4); color: var(--green); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-left: auto; }
+  .lbl { display: block; font-size: 11px; color: var(--mut); text-transform: uppercase; margin: 14px 0 6px; }
+  .inp { width: 100%; background: #0b0d13; border: 1px solid var(--brd); color: #fff; padding: 12px; border-radius: 12px; font-size: 14px; outline: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .chip { background: var(--sec); border: 1px solid var(--brd); color: var(--mut); padding: 8px 12px; border-radius: 12px; font-size: 12px; cursor: pointer; }
+  .chip.sel { border-color: var(--blue); background: rgba(59,130,246,0.15); color: #fff; font-weight: bold; }
+  .btn { width: 100%; padding: 13px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 12px; text-decoration: none; display: block; text-align: center; }
+  .b-blue { background: var(--blue); color: #fff; }
+  .b-dark { background: #181b26; border: 1px solid var(--brd); color: #fff; }
+  .b-green { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); color: var(--green); }
+  .b-warn { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4); color: var(--warn); }
+  .res { background: #0b0d13; border: 1px dashed var(--green); padding: 14px; border-radius: 12px; margin-top: 14px; font-family: monospace; font-size: 13px; color: var(--green); display: none; white-space: pre-line; max-height: 220px; overflow-y: auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .stat { font-size: 34px; font-weight: 800; margin-top: 6px; }
+  .key-card { background: var(--sec); border: 1px solid var(--brd); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .kc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .kc-code { font-family: monospace; font-size: 14px; font-weight: 800; color: #fff; word-break: break-all; }
+  .kc-st { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 12px; text-transform: uppercase; white-space: nowrap; }
+  .st-act { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+  .st-pau { background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid rgba(245,158,11,0.4); }
+  .st-des { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+  .kc-info { font-size: 12px; color: var(--mut); margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .kc-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .k-btn { padding: 8px 4px; border-radius: 8px; border: 1px solid var(--brd); background: #0d0f14; color: #e5e7eb; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
+  .k-btn:active { transform: scale(0.95); }
+  .kb-pau { border-color: rgba(245,158,11,0.4); color: var(--warn); }
+  .kb-des { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+  .kb-rei { border-color: rgba(59,130,246,0.4); color: #93c5fd; }
+  .kb-del { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); color: var(--red); }
+  .bulk-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<div id="v-login" class="view active">
+  <div class="login-box">
+    <div class="logo-login">👑 Generador<span>VIP</span></div>
+    <div class="login-title">Selecciona o ingresa tu perfil</div>
+    <div class="login-sub">Toca una tarjeta o escribe tu usuario / key</div>
+    <div class="prof-cards">
+      <div class="p-card" id="card-p1" onclick="seleccionarPerfil('administrador')">
+        <div class="p-card-ico">👨‍💻</div>
+        <div class="p-card-name">administrador</div>
+        <div class="p-card-role">Perfil Admin</div>
+      </div>
+      <div class="p-card" id="card-p2" onclick="seleccionarPerfil('Vip-acces')">
+        <div class="p-card-ico">👑</div>
+        <div class="p-card-name">Vip-acces</div>
+        <div class="p-card-role">Perfil VIP (7 Días)</div>
+      </div>
+    </div>
+    <div id="err-login" class="err-msg">❌ Credenciales incorrectas, key expirada o pausada</div>
+    <input type="text" id="log-user" class="inp-login" placeholder="Usuario (administrador o Vip-acces)" autocomplete="off">
+    <input type="password" id="log-pass" class="inp-login" placeholder="Contraseña / Key" autocomplete="new-password">
+    <button class="btn-login" id="btn-entrar" onclick="entrar()">Iniciar Sesión</button>
+    <a class="link-key" onclick="modoKey()">¿Entrar solo con Key?</a>
+    <div class="enc-text">CONEXIÓN ENCRIPTADA SSL</div>
+    <div class="com-text">COMUNIDAD OFICIAL</div>
+    <div class="soc-row">
+      <a href="https://t.me/" target="_blank" class="soc-btn soc-tg">Telegram</a>
+      <a href="https://wa.me/" target="_blank" class="soc-btn soc-wa">WhatsApp</a>
+    </div>
+    <a href="https://www.youtube.com/@DARCI-HACKS/" target="_blank" class="soc-btn soc-yt">YouTube</a>
+    <a href="https://wa.me/++527774701826?text=%20quiero+el+%20generador" target="_blank" class="vend-box">
+      <div class="vend-icon">💬</div>
+      <div>
+        <div class="vend-lbl">Soporte & Ventas Oficial</div>
+        <div class="vend-num">+52 777 470 1826</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div id="app-main" style="display:none;">
+  <header>
+    <button class="menu-btn" id="btn-ham" onclick="toggleSide()">☰</button>
+    <div class="brand">👑 Generador-VIP</div>
+    <button class="prof-btn" onclick="toggleTop()">⋮</button>
+  </header>
+  <div id="side-overlay" class="side-overlay" onclick="toggleSide()"></div>
+  <aside id="side-menu" class="side-menu">
+    <div class="sm-cat">DASHBOARDS</div>
+    <div class="sm-item act" id="nav-dash" onclick="irMenu('dash')"><span class="sm-ico">🖥️</span> Dashboard</div>
+    <div class="sm-cat">DISTRIBUCIÓN</div>
+    <div class="sm-item" id="nav-pan" onclick="irMenu('pan')"><span class="sm-ico">📚</span> Paneles & APK</div>
+    <div class="sm-item" id="nav-gen" onclick="irMenu('gen')"><span class="sm-ico">👤</span> Portal del Cliente</div>
+    <div class="sm-cat">GERENCIAMIENTO</div>
+    <div class="sm-item" onclick="toggleGer()"><span class="sm-ico">🧾</span> Gerenciar <span class="sm-arrow" id="ger-arr">▼</span></div>
+    <div class="sm-sub" id="ger-sub">
+      <button class="sm-sub-btn" onclick="irMenu('gen')">• Generar Keys</button>
+      <button class="sm-sub-btn" onclick="irMenu('keys')">• Administrar Keys</button>
+      <button class="sm-sub-btn" onclick="irMenu('pan')">• Ver Paneles</button>
+      <button class="sm-sub-btn" onclick="salir()">• Cambiar Perfil / Salir</button>
+    </div>
+    <div class="vend-card-sm">
+      <div class="vc-top"><span class="vc-dot"></span><span class="vc-name" id="side-user-name">administrador</span></div>
+      <div class="vc-role" id="side-user-role">PERFIL ADMIN</div>
+      <div class="vc-bot">
+        <div class="vc-cred">💳<br><span id="sal-side">9999999999999</span>cr.</div>
+        <div class="vc-date" id="side-exp-date">12/12/2999 09:10</div>
+      </div>
+    </div>
+  </aside>
+  <div id="top-drawer" class="top-drawer">
+    <div class="search-circle" onclick="ir('keys')" title="Administrar Keys">🔑</div>
+    <div class="saldo-pill">
+      <div class="saldo-lbl" id="top-mode-lbl">👨‍💻 ADMINISTRADOR • SALDO:</div>
+      <div class="saldo-val" id="sal-top">9999999999999 $</div>
+    </div>
+    <div class="avatar-wrap" onclick="salir()" title="Toca para cerrar sesión o cambiar perfil">
+      <div class="avatar-circle"><span class="devil-emoji" id="top-emoji">👨‍💻</span><span class="monster-txt" id="top-badge-txt">ADMIN</span></div>
+      <span class="arrow-down">⌄</span>
+    </div>
+  </div>
+  <div id="v-dash" class="view active">
+    <h1>Dashboard <span>System</span></h1>
+    <p class="sub">Visión general de tu operación, <strong id="dash-user-name">administrador</strong>.</p>
+    <div class="card hl-blue">
+      <div class="row"><div class="icon">🛡️</div><div><div class="title">Acceso al generador</div><div class="desc" id="dias-restantes">Calculando días...</div></div></div>
+      <div class="pills"><span class="badge" id="dash-exp-badge">12/12/2999 09:10</span></div>
+    </div>
+    <div class="card click" onclick="ir('gen')"><div class="row"><div class="icon">🪄</div><div><div class="title">Generar keys Zytron</div><div class="desc">Entrega licencias oficiales Zytron (máx. 2/día)</div></div></div></div>
+    <div class="card click" onclick="ir('keys')"><div class="row"><div class="icon">🔑</div><div><div class="title">Administrar Keys</div><div class="desc">Pausar, desactivar, reiniciar tiempo o borrar</div></div></div></div>
+    <div class="card click" onclick="ir('pan')"><div class="row"><div class="icon">📚</div><div><div class="title">Paneles & APK</div><div class="desc">2 recurso(s) disponible(s)</div></div></div></div>
+    <div class="card"><div class="lbl">Licencias Activas</div><div class="stat" style="color:var(--green)" id="act">17</div></div>
+  </div>
+  <div id="v-gen" class="view">
+    <div class="card hl-blue">
+      <h2>Generador Oficial Zytron</h2>
+      <p class="desc">Únicamente se entregan licencias del inventario Zytron.</p>
+      <div class="pills"><span class="pill">💳 Saldo: <strong id="sal">999999</strong></span><span class="pill">📦 Zytron: <strong id="zytron-rem">600</strong>/600</span><span class="pill">📅 Hoy: <strong id="zytron-hoy">0</strong>/2</span></div>
+    </div>
+    <div class="card">
+      <span class="lbl">Plan</span>
+      <div class="chips" id="planes">
+        <button class="chip sel" onclick="plan(this,3,1)">1 Día ($3)</button>
+        <button class="chip" onclick="plan(this,5,7)">7 Días ($5)</button>
+        <button class="chip" onclick="plan(this,90,365)">1 Año ($90)</button>
+      </div>
+      <span class="lbl">Cantidad <span id="lim-lbl" style="color:var(--warn);font-weight:bold;"></span></span>
+      <input type="number" id="cant" class="inp" value="1" min="1" max="2">
+      <span class="lbl">Sistema / Producto (Exclusivo Zytron)</span>
+      <input type="text" id="pref" class="inp" value="ZYTRON" readonly style="color:var(--blue);font-weight:800;cursor:not-allowed;">
+      <button class="btn b-blue" onclick="crear()">⚡ Obtener Key Zytron</button>
+      <button class="btn b-warn" id="btn-reset-hoy" style="display:none" onclick="reiniciarLimiteHoy()">🔄 Reiniciar Cupo Diario (Admin)</button>
+      <div class="res" id="res"></div>
+      <button class="btn b-green" id="bcop" style="display:none" onclick="copiar()">📋 Copiar Keys</button>
+      <button class="btn b-dark" id="bgest" style="display:none" onclick="ir('keys')">⚙️ Administrar Keys Generadas</button>
+    </div>
+    <button class="btn b-dark" onclick="ir('dash')">← Volver</button>
+  </div>
+  <div id="v-keys" class="view">
+    <div class="card hl-blue"><h2>Administrar Keys</h2><p class="desc">Pausa, desactiva, reinicia el tiempo o elimina tus licencias.</p></div>
+    <div class="bulk-bar">
+      <button class="k-btn kb-rei" style="padding:10px;" onclick="accionMasiva('reiniciar')">🔄 Reiniciar Todas</button>
+      <button class="k-btn kb-del" style="padding:10px;" onclick="accionMasiva('borrar')">🗑️ Borrar Todas</button>
+    </div>
+    <div id="lista-keys"></div>
+    <button class="btn b-dark" onclick="ir('dash')">← Volver</button>
+  </div>
+  <div id="v-pan" class="view">
+    <div class="card hl-purp"><h2>Paneles & APK</h2><p class="desc">Recursos disponibles para descarga.</p></div>
+    <div class="grid"><div class="card"><div class="lbl">Paneles</div><div class="stat">2</div></div><div class="card"><div class="lbl">Activos</div><div class="stat" style="color:var(--green)">2</div></div></div>
+    <div class="card"><div class="title">Free Fire (v1.6)</div><p class="desc">ZYTRON_PRO_Free_Fire_MAX.apks</p><a href="https://www.mediafire.com/file/4l6bdct3westmkn/ZYTRON_PRO_Free_Fire_MAX.apks/file" target="_blank" class="btn b-green">⬇ Descargar Free Fire Pro</a></div>
+    <div class="card"><div class="title">zytronpro</div><p class="desc">zytronpro.apks</p><a href="https://www.mediafire.com/file/i9gju5s4io837dy/Zytron+V1.6+By+CrissDev.apk/file" target="_blank" class="btn b-green">⬇ Descargar Archivo 2</a></div>
+    <button class="btn b-dark" onclick="ir('dash')">← Volver</button>
+  </div>
+</div>
+
+<script>
+const FIREBASE_URL = "https://acceso-vip-zytron-default-rtdb.asia-southeast1.firebasedatabase.app";
+const LISTA_ZYTRON = ['J9W95IMC6','JOZ88LQ9X','JYZ0VOWGN','JX9SM3IZU','J0E7ALVIE','JW01I59GL','JQVPGYG1K','JRSXSSJ7I','JB6ZG441F','JD6RXVGZ0','JJR2DPND2','JB2R2PBFS','J43K5OMRY','JO2MZLRWO','JDSO0U6X9','JH5NOG49O','JT7VYBGO6','JANYCSHU5','JOHQHX25I','JMIF9M25U','J9TKQPBQM','JS0R4PLH9','JCF8KRGFO','JSP7ECQBO','JWIQ2J6GJ','JA329T3M2','JZQ3YWRPK','JG61OLU35','JV24GUIEO','JOK51R168','JRSTL0W7Z','JSJVZDW14','JS7O8FUWD','JIWIKPNWT','JBCYOKEK4','JL9P4BQ6X','JJEZANW68','J6PK26IQU','JTROIAJ1Z','J1EZ2PA57','JDVD4CZ9V','JGELZLA92','J6JEYNYE7','J086SHWLA','J1ODNNLJ2','JAH6OYLS6','JNR0W0P6G','JH1GKZKRS','J1B1FKE4G','JH873I3AR','J8CT2WADU','JV04SKQND','JBXRX4YMC','JFHACZAX5','JSX4UK75X','JZVJR0A01','J8CSJFDPD','JAMS9L4DZ','JO4AWVBV5','J5R1NIFSY','J3ZIIRF8C','JW99IUH4P','J96A0LHPM','JA1Y4F25J','JTUCHQVZ8','J5XN6JTTP','JJUHVL290','JB0O9X39M','JCU1HE4PC','JL4NWZ92Y','JZMJW3R3H','JYPLPQ0MP','JMFAAASBJ','JMOX9BNBC','JDLNIUM04','JTMWZBN5M','JJQG04NA9','JJ14PSRQ9','JDMQOGH9W','JWTHCNRGS','JZAQJH9MI','JQMWRCYW8','JZBBI4IIL','JW3HZMKXL','JAIO9UFLK','JEDK84TM1','JW164MOOS','JYOH27U3D','JJLLL78JW','J083HJGRZ','JN1GE68PO','JPMICT0N0','JZQ8VNXEA','JBSRYHK8H','JLTM5E9Z5','J8UJJNHWK','JFW54YLV8','JB88T03UG','JWXR055DS','J4P75OCRJ','JYNMXWRE4','JLSEUH078','JFR4CW619','JZU867VE9','J1BOAG0LM','JWOUPY51A','JSPU6YX21','JJCIINS0H','JI0Q4YXD2','JRYIPIAEY','JSQ7QRGR2','JAX334OK4','JBB1H78YN','JFRYLW16B','JV9N51JBT','JX7JZUBQZ','JYEM0OZP9','J4U56H7XJ','JYYDP3A21','JO2LVABUN','JPWKC8UHG','JTA1F4BCB','J464TOG1J','JXN0Z0EFL','JUU8SGONX','J564OPITN','J7YJ8T9QJ','JVIC5ZKS9','J75EB8PJP','JDDOU3SNB','JRN2SG2W6','JPP1RXZIV','J5XNJZ61W','JK5P28YK0','JTBKXK797','J74IYCQ6W','J32T72GCY','JCB709GOJ','J33TQWPW6','JJZD4TCV2','JF8JX2IIK','J3JT3KGCT','J50KMUJW3','JOCEEKLPX','JLBKMX8YP','J8EVCWS2L','JBF12NEDY','JVNCR0JK0','J0DPO8HHH','JKR5Q6XEH','JNO20DR22','J2P37V8D5','J4CWKVKII','JPP9FQ0Y8','JE91XGH6Z','JQX4UD7XW','JF5MDDQET','JKX462PAW','J293XUUYK','J8NHIE8DK','JPWNJHV9X','JNGT3E1Z0','J91J6NSMP','JCKS74IZ7','JVJO5XPQX','JYDWBZ80E','JC5IFFGEP','JXLCQGJKC','J6GQMOOOT','JLNC0YERO','JZ2PA866P','J7Y8TVSDZ','JV2AK4Y7W','JW7SOO4SB','JR23PSVHI','JPIEBAHH0','JT4EI1JFJ','JL55IPDD2','JP256ARUL','JDK8PJ8KX','JZEIYTGIC','JC40H5S8W','JW2QNHK9W','J9ZG2SCQW','JGB3ZB0NW','J8JZ6ZBGI','JYSSFIBG0','J9MLKDDWS','JKHNDRGVV','JSY595C6D','JPDLFVJZW','JAE48LEWS','JVT87MWE5','J83F3K5MZ','JA3PHZ77H','JB19KSL14','J0ATWKN6I','JG97Z3JA4','JMABL2ZVS','JI8WJLZGV','JSLGLA2VB','JXDAFBSDD','JYH94SLL3','J2CGXIFAG','JPGCYRF5T','J1B1Z2CVM','JJ1J2FGY8','JZVR0H9DE','JIAITNJ2H','JZJI8Q3SP','J0VKGS7QC','JW22MY9GJ','J81C1BJIL','JOX9MMV3T','J1Y72WI91','JMVF4G4XW','J1B6JXNBF','JQQ8N1C2B','J2AC22VO3','JDXG2IQQM','J49DYLO2B','J90S8FLXV','JJMDRLA3H','J72F3YV4Z','JO6TAY12Q','JSB4784QR','J2HSFCBHS','J0V22SAY0','JDVFUEKHE','JNZT6ULU4','JBDNL9JJZ','JC20OKJW9','JKRHUORF0','JWEGG2T6D','JNY5C27LB','JOYHZT7CR','JX4Q71O31','J67WZEJYC','JBZ8HS06C','JOUGOVD0N','JHDMZH7S6','JW4Z0KOEG','J34RSLEB2','JIBRWAK6H','JDN698C9A','JRJNAQXSQ','J773OQI7W','JH33MRC6B','JSXVJDSE1','JUZ3S1O0V','JA8CAAFE2','J29TBERYQ','J6D6XEPTG','JQ1E0X5EK','J3OK8M55C','JCY08IGA9','JMO1M92Z5','J08EEOJU2','JP2B2ZCY3','J8XTMEL0S','JSCAEHFJ2','JUSA5XI4P','JFMY29ZF9','JYIZ1M4IQ','JMPZP37ZP','JBUTXF237','JAGLNICE8','JHVTDKH3Z','J3I81POP8','JOUOCEN5H','JW86364NI','JUORNSGHV','JHJMUWAKD','JC1UBM4UQ','JLNMWJ4VV','JO5H4KVFS','JL9VM9OHY','JPC0P9C87','J6HBJUS5Q','JJQSGTCNN','JH57JKEMV','JEZTZEUPQ','JIV4R9VQ3','JEH0JH45Z','J7SPD1ZNG','J10Q04BIZ','JNCK3P9LX','JRXBB56T9','JPV61DXJS','JIPOFQN1D','JNNZRRNY9','JCR854QAG','JR983WHZ3','JZ9MJ7QAE','JMAIEA04A','J982OAT30','JE7VGYH0I','JJAQIAXJP','JBWEA51L2','JZDJZJUC4','JY2J2GN80','JHOWW7BE4','JPT9NL5CI','JQLV6WOTA','J8NRELGPX','JUI8AE5Z5','JVN13OVMF','JBBVT52SL','JTOCVP1KU','JI214JYH1','JSP0ISP8O','J3VC0ETII','J7V7963B3','JTFVRAH9H','JU4EOQQDY','J9BX37VHJ','J64024ZBO','JFON0O6AB','JG62UGBTH','J619MYX6P','JTZJX0971','JYJOSGR9X','JYE2E7SVA','JK75THRN9','JPR2B7IP5','JJZOL45S8','J903EGUPG','J7FP86YVX','JSRPNJAPY','J9K9O29JK','J14DU1CCU','JAIA7FD7W','J2G8JUG1I','J8QKO7N04','J7KMYBCD4','J1VEWTJ9M','J4GDSFWNH','JTFPGYPY6','J9VYR0SW2','JHQJI5UWP','JSGKS9TEY','JFF3XG6IP','JU9XY6FZ8','JWF0QVJHB','JWFBLQ0UF','JARO0YL05','J91MYPY0E','JTAE86SEV','JVIQA3SYZ','JUXIWOY1H','JMYD97P0H','J3NONI9N5','J5VLCE6FR','JP81N7FCV','JYTH1U0LN','JFH3CQU3A','J974HFA50','JKID1MC0T','JQVNLAIJ6','JXS38N92M','JHDAS53JG','JMG9KECMF','JEWQ0EIGF','JQVHP9D2X','JL1PTZCKI','JR6YTQTKL','J3UP5AVEB','JKHC1R4N4','J08RX6Z3G','JP9XFF1WX','JUY0WBP06','JVLW88VOA','J164520OY','JUMFIEI69','JEK1D959V','JLGXRHPXL','JJOKPJJJN','J5F8H1QUA','JE7C87DN1','JXWK546YL','JQRWZ4770','J65M8ZNHQ','JV9QXLD6I','J3DY13Y9A','JSOS15YBO','JOU8TYN72','J5PWGWYMS','JZ7HNFQTQ','JR0RGA8VL','JNIDP1TU8','JBDZQYGQO','JU4A5D640','J68ZU64UF','J4C0ZH540','JF5QCUFUX','JUVW1CDMF','J1UFLP0Z0','JR4F0S4IB','JP835RLNE','J8X47MV3F','J09RBLZQI','JL8AQGON0','JDCDQZM74','JY55EVMHA','JXXW36H2W','JNKXHPCBP','JK6Z0VUYZ','J0TMNL44K','JVKXQIBQD','JKUF200Z6','J9UHEDH9I','JNRP9NXTU','JJ355ZX2S','J3LEFG0MG','JL1Y1FNFK','J3AA6DIQO','JAYWZ3Q9B','J58BZT75Y','JO3BMNQ3M','JOEL1IW7V','J0T8F67RQ','J8EZ67DH3','JCC611GOX','JHILG6C94','J3EZWG7DO','JZJXIBOUX','JEYWRZHF9','JYOF93P0O','JY4TC20M4','J6AZR508I','JEOVRTWJY','JUFICGH47','JMP4880OD','JU1SUDBAP','JAJFM8T0N','J4F0I1GK3','JL2NGBNEE','JTMU8W3A1','JWQEMB43D','J664CVSIK','JA832FJ4W','JG6OTAWBP','JVNXP9X98','JMHUCZLE1','JRWTC7DZE','JL4L1N4HW','JI95I4VTC','JMK1OA9YA','JVO3HJY55','JIJD6XSRZ','JC3EZXUEK','JRNIMM5D0','J0BCXYLII','JA3XPSINM','JY27IDXHT','J7IRLKPSR','JTS0VTLYH','JAPOGEHWI','JJI4HN8UC','JBKHJE404','JVRPJEK1T','JC7WI2ROV','JSC5DL5CU','J7FM85B93','JLXGAUHXT','JUWNO0XLF','JF1K4O4S5','JGT7DV3JS','JOASWA66V','JE0YVNZBE','JM9GMHDZQ','J3HTOW35C','JFDE88BJ4','J8AV448EF','JNVM5W7FZ','JG54A17MW','JN6EWUG6I','JFRA0WVQO','JYGSJYI2B','J2Y9O81WQ','J4B0P1EBZ','JFNV8IL81','JLTVKSDGT','JU52ITMF1','JZGX0EA7Z','JJDFOUE6D','JLZZNV3DO','JCK31PD5C','JAYZNV735','J2VEKPUF2','JBYOKCMAC','JNUQCD6YT','JN0OBMPWK','JK4SCGZ96','JK0OZQVK9','JDP77ICXL','JL4BO41LP','JX3PRMBTT','JE1YUZB52','J5SBMAUCQ','JHNYEHYJ9','JCMCZ276G','JVE2UZDLZ','JVBBAMPXY','JP4R1Y88A','JXVX87WN2','JXNE0AUIS','JH2BJOEL2','JAVNGO39B','J6B311S21','J7NH15436','JFRU2JVP0','J0JEOSP5R','J0FNUJ9DT','J3ANL7MDW','JGL3RFKL7','JEVI8OECZ','JBJ5CVZ56','JBXYMTIMD','JYYFWRNXY','JY8GGTVZE','JFJMXJ4JS','JVC7OP8G8','JW69PPSGC','JNLKGORHJ','JQ1A6Y65H','JJATHBRJ4','JCZ3WNXGK','J6CD4YF6I','JYCYSEFK5','JRDQAV8H5','JMECF2DBE','J3MNKV6O2','JFCL3NWPC','J7WBYIQG8','J89ME14YT','JQCD83259','JAMPJK3KK','JNAN60RXY','JVAUV6XWL','JGKAGMEA4','JKXWASOC9','JXTA7WNU3','JYE3LOTGM','JW6EEKYCF','JP0UTQQ4G','JU9373TPQ','J97UAJREH','J59S3FW4K','J8ZJFU7XN','JFO38I63T','JBM6BKS1A','JH4ECV8Z1','JA7L2VKR2','JRYJTL1JP','JGDX8S64P','J0CDU7KAF','JTU6KFQ7F','JKDTHXTFP','JHZ88LR04','J6QPR0YRE','J1L2KVION','JIRRALQE0','JVAYCXKNV','JAOK0DIV6','JNAM85MD5','JN340HSPA','J144NZIYV','JCJ3SASUX','J6XDYGYFK','JLH4H389U','JPRI4L36G','JUKM58AT0','JD2GE0CND','JO0SDV5PW','JZ5X6F5V0','JTLCCKV2C','JORBROPL1','JZODA3B9I','JZIV5QIER','JYFNN2AYI','JZS80P07F','JRGKEC92G','JVI4070GH','JNCBQTGEM','JBUSQKXDB','JV5R1IVZT','JKPN54JHN','J3LRMY2OE','J9KFJF6DV','J1JO4AHGD','J65GJ502G','JLRIQNHF3','JOLSO830J','JPQ1S0YK6','JZF75LROU','J4Z76OQTC','J4KQAF8BA','JAPRLR45H','JGXF4PKHX'];
+
+async function fbGet(ruta){ try{ const res=await fetch(`${FIREBASE_URL}/${ruta}.json?t=${Date.now()}`); return await res.json(); }catch(e){ console.error(e); return null; } }
+async function fbPut(ruta,datos){ try{ await fetch(`${FIREBASE_URL}/${ruta}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)}); }catch(e){ console.error(e); } }
+
+let indiceGlobalZytron=0;
+let usoDiarioGlobal={fecha:'',usadas:0};
+let vipExpGlobal=null;
+function obtenerFechaHoyStr(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+function obtenerUsadasHoy(){ const hoy=obtenerFechaHoyStr(); if(!usoDiarioGlobal||usoDiarioGlobal.fecha!==hoy) return 0; return Math.max(0,Number(usoDiarioGlobal.usadas)||0); }
+function actualizarStockZytronUI(){ const restantes=Math.max(0,LISTA_ZYTRON.length-indiceGlobalZytron); const usadasHoy=obtenerUsadasHoy(); const elRem=document.getElementById('zytron-rem'); const elHoy=document.getElementById('zytron-hoy'); if(elRem) elRem.innerText=restantes; if(elHoy) elHoy.innerText=usadasHoy; }
+
+const PERFILES={
+  admin:{nombre:'administrador',pass:'Dolphin-Nexo',rol:'ADMIN • ADMINISTRADOR',emoji:'👨‍💻',badge:'ADMIN',dbKey:'keys_kitsune',usageKey:'sistema/zytron_daily_admin',saldo:9999999999999,esVip7Dias:false},
+  vip:{nombre:'Vip-acces',pass:'Vip-acces',rol:'ACCESO VIP • 7 DÍAS',emoji:'👑',badge:'VIP 7D',dbKey:'keys_vipacces',usageKey:'sistema/zytron_daily_vip',saldo:9999999999999,esVip7Dias:true}
+};
+let perfilActual=PERFILES.admin;
+let s=perfilActual.saldo, baseAct=17, c=3, diasPlan=1, soloKey=false;
+let listaKeys=[];
+let intervaloReloj=null;
+
+function verificarLimitesZytron(){ const cantInp=document.getElementById('cant'); const limLbl=document.getElementById('lim-lbl'); const usadasHoy=obtenerUsadasHoy(); const dispHoy=Math.max(0,2-usadasHoy); cantInp.max=Math.max(1,dispHoy); if(parseInt(cantInp.value)>dispHoy && dispHoy>0) cantInp.value=dispHoy; limLbl.innerText=`(Límite: 2 por día • Quedan ${dispHoy} hoy)`; const btnReset=document.getElementById('btn-reset-hoy'); if(btnReset) btnReset.style.display=(!perfilActual.esVip7Dias && dispHoy===0)?'block':'none'; }
+function seleccionarPerfil(keyName){ document.getElementById('card-p1').classList.toggle('active-prof',keyName==='administrador'); document.getElementById('card-p2').classList.toggle('active-prof',keyName==='Vip-acces'); const userInp=document.getElementById('log-user'); const passInp=document.getElementById('log-pass'); userInp.value=keyName; if(keyName==='administrador'){ passInp.value=''; passInp.focus(); } else { passInp.value=keyName; } document.getElementById('err-login').style.display='none'; }
+function formatearFecha(ts){ const d=new Date(ts); const pad=n=>String(n).padStart(2,'0'); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+
+async function cargarDatosPerfil(perfil){
+  perfilActual=perfil; s=perfil.saldo; const hoy=obtenerFechaHoyStr();
+  const [idxFb,usoFb,vipFb,keysFb]=await Promise.all([fbGet('sistema/zytron_pool_idx'),fbGet(perfil.usageKey),fbGet('sistema/vip_acces_exp_ts'),fbGet(perfil.dbKey)]);
+  // Si el indice viejo es mayor que la lista nueva, resetear a 0 para usar las keys nuevas
+  if(typeof idxFb==='number' && idxFb < LISTA_ZYTRON.length){ indiceGlobalZytron=idxFb; } else { indiceGlobalZytron=0; await fbPut('sistema/zytron_pool_idx',0); }
+  if(usoFb && usoFb.fecha===hoy){ usoDiarioGlobal={fecha:hoy,usadas:Number(usoFb.usadas)||0}; } else { usoDiarioGlobal={fecha:hoy,usadas:0}; }
+  if(perfil.esVip7Dias){ 
+    if(!vipFb || vipFb < Date.now()){ vipExpGlobal=Date.now()+(7*86400000); await fbPut('sistema/vip_acces_exp_ts',vipExpGlobal); } 
+    else { vipExpGlobal=vipFb; } 
+  }
+  listaKeys=Array.isArray(keysFb)?keysFb:(keysFb?Object.values(keysFb):[]);
+  document.getElementById('dash-user-name').innerText=perfil.nombre;
+  document.getElementById('side-user-name').innerText=perfil.nombre;
+  document.getElementById('side-user-role').innerText=perfil.rol;
+  document.getElementById('top-mode-lbl').innerText=perfil.emoji+' '+perfil.nombre.toUpperCase()+' • SALDO:';
+  document.getElementById('top-emoji').innerText=perfil.emoji;
+  document.getElementById('top-badge-txt').innerText=perfil.badge;
+  document.getElementById('pref').value='ZYTRON';
+  document.getElementById('sal').innerText=s;
+  document.getElementById('sal-top').innerText=s+' $';
+  document.getElementById('sal-side').innerText=s;
+  document.getElementById('res').style.display='none';
+  document.getElementById('bcop').style.display='none';
+  document.getElementById('bgest').style.display='none';
+  verificarLimitesZytron(); actualizarStockZytronUI(); actualizarDias(); renderKeys();
+  if(intervaloReloj) clearInterval(intervaloReloj);
+  intervaloReloj=setInterval(actualizarDias,60000);
+  await guardarDB();
+}
+async function guardarDB(){ await Promise.all([fbPut(perfilActual.dbKey,listaKeys),fbPut('sistema/zytron_pool_idx',indiceGlobalZytron),fbPut(perfilActual.usageKey,usoDiarioGlobal)]); const activas=listaKeys.filter(k=>k.estado==='activa').length; document.getElementById('act').innerText=baseAct+activas; }
+async function reiniciarLimiteHoy(){ usoDiarioGlobal={fecha:obtenerFechaHoyStr(),usadas:0}; verificarLimitesZytron(); actualizarStockZytronUI(); await guardarDB(); alert('¡Cupo diario reiniciado! Ya tienes 2 keys disponibles hoy.'); }
+function toggleSide(){ const m=document.getElementById('side-menu'); const o=document.getElementById('side-overlay'); const b=document.getElementById('btn-ham'); const abierto=m.classList.toggle('open'); o.classList.toggle('open',abierto); b.innerText=abierto?'✕':'☰'; }
+function toggleGer(){ const sub=document.getElementById('ger-sub'); const arr=document.getElementById('ger-arr'); const ab=sub.classList.toggle('open'); arr.innerText=ab?'▲':'▼'; }
+function irMenu(p){ toggleSide(); ir(p); }
+function toggleTop(){ document.getElementById('top-drawer').classList.toggle('open'); }
+function modoKey(){ soloKey=!soloKey; const u=document.getElementById('log-user'); const p=document.getElementById('log-pass'); const l=document.querySelector('.link-key'); u.style.display=soloKey?'none':'block'; p.placeholder=soloKey?'Ingresa tu Key':'Contraseña / Key'; p.type=soloKey?'text':'password'; l.innerText=soloKey?'¿Entrar con usuario y contraseña?':'¿Entrar solo con Key?'; document.getElementById('err-login').style.display='none'; }
+
+async function entrar(){
+  const btn=document.getElementById('btn-entrar'); const err=document.getElementById('err-login');
+  const u=document.getElementById('log-user').value.trim().toLowerCase();
+  const p=document.getElementById('log-pass').value.trim(); const pLow=p.toLowerCase();
+  err.style.display='none'; btn.disabled=true; btn.innerText='Verificando...';
+  try{
+    let perfilEncontrado=null;
+    if(!soloKey){
+      if((u==='administrador'||u==='dolphin-nexo') && pLow==='dolphin-nexo'){ perfilEncontrado=PERFILES.admin; }
+      else if(u==='vip-acces' && pLow==='vip-acces'){ perfilEncontrado=PERFILES.vip; }
+    } else {
+      if(pLow==='dolphin-nexo'){ perfilEncontrado=PERFILES.admin; }
+      else if(pLow==='vip-acces'){ perfilEncontrado=PERFILES.vip; }
+      else {
+        const [kAdmin,kVip]=await Promise.all([fbGet(PERFILES.admin.dbKey),fbGet(PERFILES.vip.dbKey)]);
+        const todas=[...(Array.isArray(kAdmin)?kAdmin:[]),...(Array.isArray(kVip)?kVip:[])];
+        const encontrada=todas.find(k=>k.codigo.toLowerCase()===pLow && k.estado==='activa' && k.expira>Date.now());
+        if(encontrada) perfilEncontrado=PERFILES.vip;
+      }
+    }
+    if(!perfilEncontrado){ err.innerText='❌ Credenciales incorrectas, key expirada o pausada'; err.style.display='block'; return; }
+    await cargarDatosPerfil(perfilEncontrado);
+    document.getElementById('v-login').classList.remove('active');
+    document.getElementById('app-main').style.display='block';
+    ir('dash');
+  } finally { btn.disabled=false; btn.innerText='Iniciar Sesión'; }
+}
+function salir(){ if(confirm('¿Cerrar sesión o cambiar de perfil?')){ document.getElementById('side-menu').classList.remove('open'); document.getElementById('side-overlay').classList.remove('open'); document.getElementById('btn-ham').innerText='☰'; document.getElementById('top-drawer').classList.remove('open'); document.getElementById('app-main').style.display='none'; document.getElementById('v-login').classList.add('active'); document.getElementById('log-pass').value=''; } }
+
+function actualizarDias(){
+  let fechaObjetivo;
+  if(perfilActual.esVip7Dias && vipExpGlobal){ fechaObjetivo=new Date(vipExpGlobal); }
+  else { fechaObjetivo=new Date('2999-12-12T09:10:00'); }
+  const diff=fechaObjetivo-new Date();
+  const dias=Math.max(0,Math.ceil(diff/86400000));
+  const horas=Math.max(0,Math.floor(diff/3600000)%24);
+  const mins=Math.max(0,Math.floor(diff/60000)%60);
+  const fechaTexto=formatearFecha(fechaObjetivo.getTime());
+  document.getElementById('dias-restantes').innerText = perfilActual.esVip7Dias ? `Quedan ${dias} día(s) - ${horas}h ${mins}m para tu perfil` : `Quedan ${dias.toLocaleString('es-MX')} día(s)`;
+  document.getElementById('dash-exp-badge').innerText=fechaTexto;
+  document.getElementById('side-exp-date').innerText=fechaTexto;
+  if(perfilActual.esVip7Dias && diff<=0){ alert('Tu acceso VIP de 7 días terminó'); salir(); }
+}
+function ir(p){ document.querySelectorAll('#app-main .view').forEach(e=>e.classList.remove('active')); document.getElementById('v-'+p).classList.add('active'); document.querySelectorAll('.sm-item').forEach(e=>e.classList.remove('act')); const nav=document.getElementById('nav-'+p); if(nav) nav.classList.add('act'); if(p==='keys') renderKeys(); }
+function plan(b,costo,dias){ c=costo; diasPlan=dias; document.querySelectorAll('#planes .chip').forEach(e=>e.classList.remove('sel')); b.classList.add('sel'); }
+async function crear(){
+  const hoy=obtenerFechaHoyStr();
+  if(usoDiarioGlobal.fecha!==hoy){ usoDiarioGlobal={fecha:hoy,usadas:0}; }
+  const dispHoy=Math.max(0,2-(usoDiarioGlobal.usadas||0));
+  if(dispHoy<=0){ return alert('Ya alcanzaste el límite de 2 keys Zytron por hoy.'); }
+  let n=Math.min(dispHoy,Math.max(1,parseInt(document.getElementById('cant').value)||1));
+  if(indiceGlobalZytron+n>LISTA_ZYTRON.length){ return alert('No quedan suficientes keys en el inventario Zytron.'); }
+  if(s<n*c){ return alert('Saldo insuficiente.'); }
+  let generadas=[];
+  for(let i=0;i<n;i++){ const codigo=LISTA_ZYTRON[indiceGlobalZytron]; indiceGlobalZytron++; usoDiarioGlobal.usadas++; generadas.push(codigo); listaKeys.unshift({codigo:codigo,dias:diasPlan,estado:'activa',creada:Date.now(),expira:Date.now()+(diasPlan*86400000)}); }
+  s-=n*c;
+  document.getElementById('sal').innerText=s; document.getElementById('sal-top').innerText=s+' $'; document.getElementById('sal-side').innerText=s;
+  const r=document.getElementById('res'); r.style.display='block'; r.innerText=generadas.join('\n');
+  document.getElementById('bcop').style.display='block'; document.getElementById('bgest').style.display='block';
+  verificarLimitesZytron(); actualizarStockZytronUI(); actualizarDias(); renderKeys(); await guardarDB();
+}
+function copiar(){ navigator.clipboard.writeText(document.getElementById('res').innerText); alert('¡Keys copiadas al portapapeles!'); }
+function renderKeys(){
+  const cont=document.getElementById('lista-keys'); if(!cont) return;
+  if(!listaKeys.length){ cont.innerHTML='<div class="card"><p class="desc" style="text-align:center;">No hay keys generadas en este perfil.</p></div>'; return; }
+  cont.innerHTML=listaKeys.map((k,idx)=>{
+    const stClass=k.estado==='activa'?'st-act':(k.estado==='pausada'?'st-pau':'st-des');
+    const diasRest=k.estado==='pausada' ? Math.max(0,Math.ceil((k.expira-(k.pausadaEn||Date.now()))/86400000)) : Math.max(0,Math.ceil((k.expira-Date.now())/86400000));
+    return `<div class="key-card"><div class="kc-top"><span class="kc-code">${k.codigo}</span><span class="kc-st ${stClass}">${k.estado}</span></div><div class="kc-info"><span>Plan: ${k.dias} día(s)</span><span>Restante: ${diasRest} día(s)</span></div><div class="kc-acts"><button class="k-btn kb-pau" onclick="accionKey(${idx},'pausar')">${k.estado==='pausada'?'▶ Reanudar':'⏸ Pausar'}</button><button class="k-btn kb-des" onclick="accionKey(${idx},'desactivar')">🚫 Desact.</button><button class="k-btn kb-rei" onclick="accionKey(${idx},'reiniciar')">🔄 Reiniciar</button><button class="k-btn kb-del" onclick="accionKey(${idx},'borrar')">🗑️ Borrar</button></div></div>`;
+  }).join('');
+}
+async function accionKey(idx,tipo){
+  const k=listaKeys[idx]; if(!k) return; const ahora=Date.now();
+  if(tipo==='pausar'){ if(k.estado==='pausada'){ const tiempoPausado=ahora-(k.pausadaEn||ahora); k.expira+=tiempoPausado; k.estado='activa'; delete k.pausadaEn; } else { k.estado='pausada'; k.pausadaEn=ahora; } }
+  else if(tipo==='desactivar'){ k.estado='desactivada'; }
+  else if(tipo==='reiniciar'){ k.estado='activa'; delete k.pausadaEn; k.expira=Date.now()+(k.dias*86400000); }
+  else if(tipo==='borrar'){ if(!confirm('¿Eliminar esta key?')) return; listaKeys.splice(idx,1); }
+  renderKeys(); await guardarDB();
+}
+async function accionMasiva(tipo){ if(!listaKeys.length) return; if(tipo==='reiniciar'){ listaKeys.forEach(k=>{ k.estado='activa'; delete k.pausadaEn; k.expira=Date.now()+(k.dias*86400000); }); } else if(tipo==='borrar'){ if(!confirm('¿Eliminar TODAS las keys de este perfil?')) return; listaKeys=[]; } renderKeys(); await guardarDB(); }
+</script>
+</body>
+</html>
